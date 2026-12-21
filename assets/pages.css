@@ -1,0 +1,84 @@
+/* Screen Brightness — service pages (uninstall, feedback).
+   Dark warm template tokens, Instrument Sans served locally. */
+@font-face{font-family:'Instrument Sans';src:url('pages-instrument-sans.woff2') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+:root{
+  color-scheme:dark;
+  --bg:#1b1815;--card:#24201c;--surface:#26221e;--line:#3a342d;--fg:#f3ede4;--muted:#b6ab9c;--faint:#8f867a;
+  --accent:#e8a33d;--accent-hi:#f0b254;--on-accent:#1b1815;
+  --red:#e5382e;--ok:#8fd4a4;
+  --title:"Instrument Sans","Avenir Next",system-ui,sans-serif;
+  --text:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font:17px/1.55 var(--text);font-synthesis:none}
+img,svg{display:block;max-width:100%}
+a{color:var(--muted);text-underline-offset:2px}
+a:hover{color:var(--fg)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.muted{color:var(--muted)}
+
+/* ---------- Shell ---------- */
+.shell{max-width:780px;margin:0 auto;padding:18px 20px 56px}
+.shell.narrow{max-width:640px;padding-top:56px;padding-bottom:80px}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:20px}
+.brand img{width:32px;height:32px;border-radius:8px;flex:none}
+.brand b{font-size:18px;font-weight:600;letter-spacing:-.01em}
+.narrow .brand{margin-bottom:36px;gap:13px}
+.narrow .brand img{width:40px;height:40px;border-radius:9px}
+.narrow .brand b{font-size:15px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);color:var(--faint);font-size:14px;display:flex;gap:8px 20px;flex-wrap:wrap}
+footer a{color:var(--muted)}
+
+/* ---------- Uninstall / Feedback forms ---------- */
+.narrow h1{font-size:32px;line-height:1.2;letter-spacing:-.015em;font-weight:600;margin:0;text-wrap:balance}
+.narrow .lede{margin:10px 0 0;color:var(--muted);max-width:52ch;text-wrap:pretty}
+form{margin-top:34px}
+.q{display:block;font-size:14px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{padding:0}
+.options{display:grid;gap:10px}
+.opt{position:relative;display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:14px 16px;cursor:pointer;font-size:16.5px;transition:border-color .15s ease,background .15s ease}
+.opt:hover{border-color:#5a5148}
+.opt input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.opt .dot{width:20px;height:20px;border-radius:50%;flex:none;border:2px solid #5a5148;transition:border-color .15s ease}
+.opt:has(input:checked){border-color:var(--accent);background:#2c2620}
+.opt:has(input:checked) .dot{border-color:var(--accent);border-width:6px}
+.opt:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.q2{margin-top:28px}
+textarea{display:block;margin-top:14px;width:100%;min-height:104px;resize:vertical;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--fg);padding:13px 16px;font:inherit;font-size:16px}
+textarea::placeholder{color:var(--faint)}
+textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.send{margin-top:24px;padding:14px 28px;border:0;border-radius:12px;background:var(--accent);color:var(--on-accent);font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.send:hover{background:var(--accent-hi)}
+.send:disabled{opacity:.5;cursor:default}
+.note{margin:26px 0 0;font-size:14px;color:var(--faint);max-width:58ch}
+.note a{color:var(--muted)}
+.thanks{display:none;margin-top:16px}
+.thanks h2{font-size:26px;line-height:1.2;letter-spacing:-.01em;font-weight:600;margin:0}
+.thanks p{margin:10px 0 0;color:var(--muted);max-width:52ch}
+body[data-sent="true"] form,body[data-sent="true"] .note{display:none}
+body[data-sent="true"] .thanks{display:block}
+
+/* ---------- Small screens ---------- */
+@media (max-width:420px){
+  .shell{padding-inline:16px}
+  .options{gap:8px}
+  .opt{padding:12px 13px;font-size:15.5px}
+  .narrow h1{font-size:27px}
+}
+
+/* ---------- Privacy policy ---------- */
+.policy .shell.narrow{max-width:720px}
+.policy h1{font-size:32px;line-height:1.2;letter-spacing:-.015em;font-weight:600;margin:0;text-wrap:balance}
+.policy .updated{margin:10px 0 0;font-size:15px;color:var(--muted)}
+.policy article{margin-top:26px;color:var(--fg)}
+.policy article h2{font-size:21px;line-height:1.3;letter-spacing:-.01em;font-weight:600;margin:34px 0 10px}
+.policy article p{margin:0 0 12px;max-width:68ch}
+.policy article ul{margin:0 0 12px;padding-left:22px;max-width:68ch}
+.policy article li{margin:6px 0}
+.policy article code{font:14px ui-monospace,"SF Mono",Menlo,Consolas,monospace;background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+.policy article a{color:var(--accent)}
+.policy article a:hover{color:var(--accent-hi)}
+@media (max-width:420px){.policy h1{font-size:27px}}

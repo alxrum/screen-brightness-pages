@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Screen Brightness privacy policy</title>
+<link rel="icon" type="image/png" href="../assets/icon-32.png">
+<link rel="stylesheet" href="../assets/pages.css">
+</head>
+<body class="policy">
+<main class="shell narrow">
+  <header class="brand"><img src="../assets/icon-128.png" alt=""><b>Screen Brightness</b></header>
+  <article>
+    <h1>Screen Brightness privacy policy</h1>
+    <p class="updated">Last updated: December 21, 2026</p>
+<p>Screen Brightness is a browser extension that adjusts how bright a web page looks.
+It dims a bright page or lightens a dark one with a layer drawn over the page, and adds a warm filter when you choose one.
+This policy describes exactly what it does with data — which is very little.</p>
+
+<h2>What the extension collects</h2>
+<p><strong>Nothing.</strong> The extension does not collect, store on any server, sell or share any personal data,
+browsing history, page content or usage statistics. It has no accounts, no tracking and no analytics inside the extension.</p>
+
+<h2>What stays in your browser</h2>
+<p>The extension keeps your settings in your browser’s local extension storage
+(<code>chrome.storage.local</code>), on this device only. They are not synced to other devices or sent anywhere.
+The stored settings are:</p>
+<ul>
+<li>the brightness value (25–150%), the on/off state, and the warm filter level (0–100%);</li>
+<li>a map of sites where you changed the brightness, keyed by site host name, with that site’s brightness and
+whether “Only this site” was on;</li>
+<li>the Auto schedule: whether it is on, and the From and To times;</li>
+<li>whether the first-run hint was dismissed;</li>
+<li>the state of the optional rating prompt — how many days the extension was used to change the brightness,
+the last recorded day, and whether you answered, dismissed or snoozed the prompt.</li>
+</ul>
+<p>The extension does not read, store or change the text or content of the pages you visit, your form entries
+or your files. Removing the extension clears its local data.</p>
+
+<h2>Network requests</h2>
+<p>The extension itself makes none. It loads no remote scripts, fonts or other resources, and works offline.
+Brightness and warmth are drawn entirely on your device.</p>
+
+<h2>Pages the extension opens</h2>
+<ul>
+<li>After installation it opens a one-time <strong>welcome page</strong>, and after removal your browser
+opens an <strong>uninstall page</strong>. Both are hosted on GitHub Pages.</li>
+<li>If you click a star in the rating prompt, a new tab opens: the Chrome Web Store reviews page for 4–5 stars,
+or the <strong>feedback page</strong> on GitHub Pages for 1–3 stars. The selected star value is not sent with the request.</li>
+<li>The welcome, uninstall and feedback pages use Umami to count visits. They do not receive your settings
+or browsing activity from the extension.</li>
+<li>If you choose to submit feedback, your selected reason or comment goes to the developer via Google Forms.
+Neither page asks for your email address or attaches an extension identifier.</li>
+</ul>
+
+<h2>Permissions, explained</h2>
+<ul>
+<li><strong>storage</strong> — to keep your settings and the rating prompt state locally, on this device only.</li>
+<li><strong>activeTab</strong> — to read the address of the active tab when you open the popup or use a keyboard shortcut,
+so the extension can show and apply that site’s brightness value.</li>
+<li><strong>scripting</strong> — to add the brightness and warmth layer to tabs that were already open when you installed
+the extension, so they respond without a reload.</li>
+<li><strong>Access to every website</strong> (website permissions for <code>http://</code> and <code>https://</code> pages,
+with a content script that runs on them) — the brightness and warmth layer has to be drawn over each web page you visit.
+The extension does not read the page’s text, history or cookies; it only adds an overlay above the page.</li>
+</ul>
+
+<h2>Changes</h2>
+<p>If this policy changes, the updated version will be published at this address with a new date above.</p>
+
+<h2>Contact</h2>
+<p>Questions? <a href="https://github.com/alxrum/screen-brightness-pages/issues" target="_blank" rel="noopener">Open an issue on GitHub</a>.</p>
+<p>Screen Brightness is an independent product and is not affiliated with or endorsed by Google.
+Chrome and Chrome Web Store are trademarks of Google LLC.</p>
+  </article>
+</main>
+</body>
+</html>

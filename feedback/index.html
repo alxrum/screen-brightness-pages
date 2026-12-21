@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Help us improve Screen Brightness</title>
+<link rel="icon" type="image/png" href="../assets/icon-32.png">
+<link rel="stylesheet" href="../assets/pages.css">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="328e350f-b770-4529-9500-92b514123a6c"></script>
+</head>
+<body>
+<main class="shell narrow">
+  <header class="brand"><img src="../assets/icon-128.png" alt=""><b>Screen Brightness</b></header>
+  <h1>Help us improve Screen Brightness.</h1>
+  <p class="lede">Tell us what didn’t work or what you’d like to change.</p>
+
+  <form id="feedback-form" novalidate>
+    <label class="q" for="details">What should be better?</label>
+    <textarea id="details" name="details" placeholder="What happened, or what you expected…" required></textarea>
+    <button class="send" type="submit">Send feedback</button>
+  </form>
+
+  <div class="thanks" role="status">
+    <h2>Thank you. Every answer counts.</h2>
+    <p>You just helped decide what gets fixed first.</p>
+  </div>
+
+  <p class="note">Prefer a conversation? <a href="https://github.com/alxrum/screen-brightness-pages/issues" target="_blank" rel="noopener">Open an issue on GitHub</a>.</p>
+
+  <footer>
+    <a href="https://alxrum.github.io/screen-brightness-pages/privacy/">Privacy policy</a>
+    <a href="https://github.com/alxrum/screen-brightness-pages/issues" target="_blank" rel="noopener">Report an issue</a>
+  </footer>
+</main>
+<script>
+  // Responses land in the "Screen Brightness feedback" Google Form.
+  // Empty values = the button still shows the thank-you state and sends nothing.
+  var FORM_ID = '';
+  var ENTRY_DETAILS = '';
+
+  document.getElementById('feedback-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var details = document.querySelector('textarea[name="details"]').value.trim();
+    if (!details) { document.getElementById('details').focus(); return; }
+    if (FORM_ID && details) {
+      var data = new FormData();
+      if (ENTRY_DETAILS && details) data.append(ENTRY_DETAILS, details);
+      fetch('https://docs.google.com/forms/d/e/' + FORM_ID + '/formResponse',
+        { method: 'POST', mode: 'no-cors', body: data }).catch(function () {});
+    }
+    document.body.dataset.sent = 'true';
+  });
+</script>
+</body>
+</html>

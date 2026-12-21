@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Screen Brightness was removed</title>
+<link rel="icon" type="image/png" href="../assets/icon-32.png">
+<link rel="stylesheet" href="../assets/pages.css">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="328e350f-b770-4529-9500-92b514123a6c"></script>
+</head>
+<body>
+<main class="shell narrow">
+  <header class="brand"><img src="../assets/icon-128.png" alt=""><b>Screen Brightness</b></header>
+  <h1>Screen Brightness was removed.</h1>
+  <p class="lede">If it didn’t do what you needed, tell us what got in the way.</p>
+
+  <form id="uninstall-form" novalidate>
+    <fieldset>
+      <legend class="q">Why did you remove it?</legend>
+      <div class="options">
+        <label class="opt"><input type="radio" name="reason" value="It didn’t dim my whole screen" required><span class="dot"></span>It didn’t dim my whole screen</label>
+        <label class="opt"><input type="radio" name="reason" value="It didn’t work on some pages"><span class="dot"></span>It didn’t work on some pages</label>
+        <label class="opt"><input type="radio" name="reason" value="It didn’t carry over to fullscreen video"><span class="dot"></span>It didn’t carry over to fullscreen video</label>
+        <label class="opt"><input type="radio" name="reason" value="Just cleaning up — I don’t need it anymore"><span class="dot"></span>Just cleaning up — I don’t need it anymore</label>
+      </div>
+    </fieldset>
+    <label class="q q2" for="details">Anything else? <span class="muted">(optional)</span></label>
+    <textarea id="details" name="details" placeholder="Optional — what happened, or what you expected…"></textarea>
+    <button class="send" type="submit">Send feedback</button>
+  </form>
+
+  <div class="thanks" role="status">
+    <h2>Thank you. Every answer counts.</h2>
+    <p>All data the extension kept lived in your browser and was deleted with it — nothing was ever sent anywhere else.</p>
+  </div>
+
+  <p class="note">Prefer a conversation? <a href="https://github.com/alxrum/screen-brightness-pages/issues" target="_blank" rel="noopener">Open an issue on GitHub</a>.</p>
+
+  <footer>
+    <a href="https://alxrum.github.io/screen-brightness-pages/privacy/">Privacy policy</a>
+    <a href="https://github.com/alxrum/screen-brightness-pages/issues" target="_blank" rel="noopener">Report an issue</a>
+  </footer>
+</main>
+<script>
+  // Responses land in the "Screen Brightness uninstall" Google Form.
+  // Empty values = the button still shows the thank-you state and sends nothing.
+  var FORM_ID = '';
+  var ENTRY_REASON = '';
+  var ENTRY_DETAILS = '';
+
+  document.getElementById('uninstall-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var reason = (document.querySelector('input[name="reason"]:checked') || {}).value || '';
+    var details = document.querySelector('textarea[name="details"]').value.trim();
+    var form = e.currentTarget;
+    if (!reason) { form.querySelector('input[name="reason"]').focus(); return; }
+    if (FORM_ID && (reason || details)) {
+      var data = new FormData();
+      if (ENTRY_REASON && reason) data.append(ENTRY_REASON, reason);
+      if (ENTRY_DETAILS && details) data.append(ENTRY_DETAILS, details);
+      fetch('https://docs.google.com/forms/d/e/' + FORM_ID + '/formResponse',
+        { method: 'POST', mode: 'no-cors', body: data }).catch(function () {});
+    }
+    document.body.dataset.sent = 'true';
+  });
+</script>
+</body>
+</html>
